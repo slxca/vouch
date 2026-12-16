@@ -1,6 +1,6 @@
 {
   "name": "@slxca/vouch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Deterministic PR quality gate for TypeScript/JavaScript and Python.",
   "funding": "https://github.com/sponsors/slxca",
   "keywords": [
