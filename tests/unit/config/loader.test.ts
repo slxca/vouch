@@ -54,11 +54,11 @@ const EXPECTED_DEFAULTS = {
     max_runtime_seconds: 50,
     concurrency: 7,
     operators: [
-      "arithmetic",
-      "comparison",
-      "logical",
+      "comparison_boundary",
+      "equality_flip",
+      "logical_negation",
+      "arithmetic_shift",
       "boolean_literal",
-      "return_value",
     ],
   },
 };
@@ -115,7 +115,7 @@ const FULL_OVERRIDE_YAML = [
   "  min_kill_rate: 0.5",
   "  max_runtime_seconds: 120",
   "  concurrency: 3",
-  "  operators: [logical, comparison]",
+  "  operators: [logical_negation, equality_flip]",
 ].join("\n");
 
 const EXPECTED_FULL_OVERRIDE = {
@@ -133,7 +133,7 @@ const EXPECTED_FULL_OVERRIDE = {
     min_kill_rate: 0.5,
     max_runtime_seconds: 120,
     concurrency: 3,
-    operators: ["logical", "comparison"],
+    operators: ["logical_negation", "equality_flip"],
   },
 };
 
@@ -197,7 +197,7 @@ const INVALID_VALUE_CASES = [
   { yamlText: "mutation:\n  concurrency: -4", path: "mutation.concurrency" },
   { yamlText: "mutation:\n  enabled: yes", path: "mutation.enabled" },
   { yamlText: "mutation:\n  operators: []", path: "mutation.operators" },
-  { yamlText: "mutation:\n  operators: [logical, logical]", path: "mutation.operators" },
+  { yamlText: "mutation:\n  operators: [logical_negation, logical_negation]", path: "mutation.operators" },
   { yamlText: "mutation:\n  operators: [bitwise]", path: "mutation.operators.0" },
   { yamlText: "languages: []", path: "languages" },
   { yamlText: "languages: [rust]", path: "languages.0" },

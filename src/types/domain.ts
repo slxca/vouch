@@ -52,11 +52,11 @@ export const SURVIVING_MUTANT_RULE_ID: RuleId = "VCH006";
 
 /** Mutation operators vouch can apply to changed lines. */
 export const MUTANT_OPERATORS = [
-  "arithmetic",
-  "comparison",
-  "logical",
+  "comparison_boundary",
+  "equality_flip",
+  "logical_negation",
+  "arithmetic_shift",
   "boolean_literal",
-  "return_value",
 ] as const;
 
 /** A mutation operator. */
@@ -123,6 +123,13 @@ export interface Mutant {
   readonly original: string;
   /** Source text after mutation. */
   readonly replacement: string;
+  /**
+   * Offset of the first replaced character in the file's source string
+   * (UTF-16 code units, as used by `String.prototype.slice`).
+   */
+  readonly startOffset: number;
+  /** Offset just past the last replaced character (exclusive). */
+  readonly endOffset: number;
 }
 
 /** Outcome of running the test suite against one mutant. */

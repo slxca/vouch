@@ -24,8 +24,13 @@ function splitExtension(fileName: string): { readonly stem: string; readonly ext
   return { stem: fileName.slice(0, dot), ext: fileName.slice(dot) };
 }
 
+/** True for directory names whose contents vouch never analyses (`node_modules`, `.git`, ...). */
+export function isIgnoredDirectory(name: string): boolean {
+  return IGNORED_DIRECTORIES.has(name);
+}
+
 function hasIgnoredDirectory(directories: readonly string[]): boolean {
-  return directories.some((directory) => IGNORED_DIRECTORIES.has(directory));
+  return directories.some(isIgnoredDirectory);
 }
 
 /** True for `foo.test` / `foo.spec` stems, but not for a file literally named `.test.ts`. */
