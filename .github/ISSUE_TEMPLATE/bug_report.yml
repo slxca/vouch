@@ -1,0 +1,65 @@
+name: Bug Report
+description: Report a CLI crash, incorrect exit code, or sandbox/runner bug in vouch.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in **vouch**. Please provide a minimal reproduction so we can isolate and fix it quickly.
+
+  - type: input
+    id: version
+    attributes:
+      label: vouch Version
+      description: Output of `vouch --version` (or commit SHA if built from source).
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Operating System & Runtime
+      options:
+        - Linux (GitHub Actions / CI)
+        - Linux (Local)
+        - macOS
+        - Windows
+    validations:
+      required: true
+
+  - type: input
+    id: runtime_versions
+    attributes:
+      label: Node.js & Test Runner Versions
+      description: Specify your Node.js version and Vitest/Jest/Pytest version.
+      placeholder: "Node 22.11.0, Vitest 3.0.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected behavior and what actually happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: .vouch.yml Configuration
+      description: Paste your `.vouch.yml` if present (or write "default").
+      render: yaml
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Command & Terminal Output
+      description: Run `vouch check` with the failing arguments and paste the output here.
+      render: shell
+    validations:
+      required: true
