@@ -1,24 +1,54 @@
 {
-  "name": "vouch",
+  "name": "@slxca/vouch",
   "version": "0.1.0",
   "description": "Deterministic PR quality gate for TypeScript/JavaScript and Python.",
+  "funding": "https://github.com/sponsors/slxca",
+  "keywords": [
+    "mutation-testing",
+    "ci-cd",
+    "github-actions",
+    "code-quality",
+    "static-analysis",
+    "tree-sitter",
+    "sarif",
+    "typescript",
+    "python",
+    "testing",
+    "cli"
+  ],
+  "homepage": "https://github.com/slxca/vouch#readme",
+  "bugs": {
+    "url": "https://github.com/slxca/vouch/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/slxca/vouch.git"
+  },
   "license": "Apache-2.0",
+  "author": "slxca",
   "type": "module",
   "bin": {
     "vouch": "./dist/cli/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "README.md"
   ],
   "engines": {
     "node": ">=20"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
+    "clean": "rm -rf dist coverage",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "overrides": {
     "tree-sitter-typescript": {
