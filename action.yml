@@ -1,34 +1,51 @@
-name: vouch
-description: Deterministic PR quality gate for TypeScript/JavaScript and Python. Uploads findings as SARIF.
-author: vouch
+name: "Vouch PR Gate"
+description: "Deterministic PR quality gate for TypeScript/JavaScript and Python. Uploads findings as SARIF."
+author: "slxca"
+
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  base-ref:
+    description: "Base Git ref to diff against (e.g. origin/main)"
+    required: false
+    default: "origin/main"
+  sarif-file:
+    description: "Output path for the SARIF 2.1.0 report"
+    required: false
+    default: "vouch.sarif"
+  upload-sarif:
+    description: "Upload SARIF report to GitHub Code Scanning"
+    required: false
+    default: "true"
+  no-mutation:
+    description: "Skip diff-scoped mutation testing and run static guards only"
+    required: false
+    default: "false"
 
 runs:
-  using: composite
+  using: "composite"
   steps:
-    - name: Set up Node.js
-      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-      with:
-        node-version: 22
-
-    - name: Build vouch
+    - name: Build vouch CLI
       shell: bash
-      working-directory: ${{ github.action_path }}
       run: |
-        npm ci
-        npm run build
+        if [ ! -f "${{ github.action_path }}/dist/cli/index.js" ]; then
+          npm ci --prefix "${{ github.action_path }}" --no-audit --no-fund
+          npm run build --prefix "${{ github.action_path }}"
+        fi
 
-    # The checkout must be deep enough to contain the base ref (fetch-depth: 0).
     - name: Run vouch check
       shell: bash
-      env:
-        BASE_REF: ${{ github.base_ref }}
-        VOUCH_BIN: ${{ github.action_path }}/dist/cli/index.js
-      run: node "$VOUCH_BIN" check --base "origin/$BASE_REF" --sarif vouch.sarif
+      run: |
+        ARGS=(check --base "${{ inputs.base-ref }}" --sarif "${{ inputs.sarif-file }}")
+        if [ "${{ inputs.no-mutation }}" = "true" ]; then
+          ARGS+=(--no-mutation)
+        fi
+        node "${{ github.action_path }}/dist/cli/index.js" "${ARGS[@]}"
 
-    # Requires `security-events: write` on the calling job.
-    - name: Upload SARIF
-      if: ${{ !cancelled() && hashFiles('vouch.sarif') != '' }}
-      uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
+    - name: Upload SARIF to GitHub Code Scanning
+      if: always() && inputs.upload-sarif == 'true' && hashFiles(inputs.sarif-file) != ''
+      uses: github/codeql-action/upload-sarif@v3
       with:
-        sarif_file: vouch.sarif
-        category: vouch
+        sarif_file: ${{ inputs.sarif-file }}
