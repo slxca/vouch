@@ -28,11 +28,11 @@ export type RuleId = (typeof RULE_IDS)[number];
 
 /** Names of the static guards, as used in the `guards` section of `.vouch.yml`. */
 export const GUARD_NAMES = [
-  "focused_or_skipped_tests",
-  "debug_statements",
-  "type_escapes",
-  "swallowed_errors",
-  "untested_changes",
+  "test_tampering",
+  "error_masking",
+  "oracle_less_tests",
+  "tautological_assertions",
+  "mock_only_tests",
 ] as const;
 
 /** The name of a static guard. */
@@ -40,11 +40,11 @@ export type GuardName = (typeof GUARD_NAMES)[number];
 
 /** Maps each static guard to the rule ID it reports under. */
 export const GUARD_RULE_IDS: Readonly<Record<GuardName, RuleId>> = {
-  focused_or_skipped_tests: "VCH001",
-  debug_statements: "VCH002",
-  type_escapes: "VCH003",
-  swallowed_errors: "VCH004",
-  untested_changes: "VCH005",
+  test_tampering: "VCH001",
+  error_masking: "VCH002",
+  oracle_less_tests: "VCH003",
+  tautological_assertions: "VCH004",
+  mock_only_tests: "VCH005",
 };
 
 /** Rule ID reported for mutants that survived the test suite. */

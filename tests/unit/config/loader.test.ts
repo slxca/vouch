@@ -42,11 +42,11 @@ const EXPECTED_DEFAULTS = {
   base_ref: "origin/main",
   languages: ["typescript", "python"],
   guards: {
-    focused_or_skipped_tests: true,
-    debug_statements: true,
-    type_escapes: true,
-    swallowed_errors: true,
-    untested_changes: true,
+    test_tampering: true,
+    error_masking: true,
+    oracle_less_tests: true,
+    tautological_assertions: true,
+    mock_only_tests: true,
   },
   mutation: {
     enabled: true,
@@ -105,11 +105,11 @@ const FULL_OVERRIDE_YAML = [
   "base_ref: origin/develop",
   "languages: [python]",
   "guards:",
-  "  focused_or_skipped_tests: false",
-  "  debug_statements: false",
-  "  type_escapes: false",
-  "  swallowed_errors: false",
-  "  untested_changes: false",
+  "  test_tampering: false",
+  "  error_masking: false",
+  "  oracle_less_tests: false",
+  "  tautological_assertions: false",
+  "  mock_only_tests: false",
   "mutation:",
   "  enabled: false",
   "  min_kill_rate: 0.5",
@@ -122,11 +122,11 @@ const EXPECTED_FULL_OVERRIDE = {
   base_ref: "origin/develop",
   languages: ["python"],
   guards: {
-    focused_or_skipped_tests: false,
-    debug_statements: false,
-    type_escapes: false,
-    swallowed_errors: false,
-    untested_changes: false,
+    test_tampering: false,
+    error_masking: false,
+    oracle_less_tests: false,
+    tautological_assertions: false,
+    mock_only_tests: false,
   },
   mutation: {
     enabled: false,
@@ -145,8 +145,8 @@ describe("loadConfig overrides", () => {
   });
 
   it("keeps defaults for fields a partial section leaves out", () => {
-    const config = parse("guards:\n  type_escapes: false\nmutation:\n  min_kill_rate: 1\n");
-    expect(config.guards).toEqual({ ...EXPECTED_DEFAULTS.guards, type_escapes: false });
+    const config = parse("guards:\n  oracle_less_tests: false\nmutation:\n  min_kill_rate: 1\n");
+    expect(config.guards).toEqual({ ...EXPECTED_DEFAULTS.guards, oracle_less_tests: false });
     expect(config.mutation).toEqual({ ...EXPECTED_DEFAULTS.mutation, min_kill_rate: 1 });
   });
 
@@ -202,7 +202,7 @@ const INVALID_VALUE_CASES = [
   { yamlText: "languages: []", path: "languages" },
   { yamlText: "languages: [rust]", path: "languages.0" },
   { yamlText: "languages: [python, python]", path: "languages" },
-  { yamlText: "guards:\n  type_escapes: 1", path: "guards.type_escapes" },
+  { yamlText: "guards:\n  oracle_less_tests: 1", path: "guards.oracle_less_tests" },
   { yamlText: 'base_ref: "   "', path: "base_ref" },
   { yamlText: "base_ref: 42", path: "base_ref" },
 ];
