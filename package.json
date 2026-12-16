@@ -50,16 +50,9 @@
     "test:coverage": "vitest run --coverage",
     "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
   },
-  "overrides": {
-    "tree-sitter-typescript": {
-      "tree-sitter": "$tree-sitter"
-    }
-  },
   "dependencies": {
     "commander": "^15.1.0",
-    "tree-sitter": "^0.25.1",
-    "tree-sitter-python": "^0.25.0",
-    "tree-sitter-typescript": "^0.23.2",
+    "web-tree-sitter": "^0.27.3",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
@@ -67,6 +60,7 @@
     "@eslint/js": "^10.0.1",
     "@types/node": "^22.20.8",
     "@vitest/coverage-v8": "^5.1.2",
+    "@vscode/tree-sitter-wasm": "^0.3.1",
     "eslint": "^10.17.0",
     "tsup": "^9.0.0",
     "typescript": "~6.0.3",
