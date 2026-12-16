@@ -1,0 +1,35 @@
+name: Feature Request
+description: Propose a new deterministic guard rule, mutation operator, or runner improvement.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `vouch` focuses on fast, deterministic, zero-server PR verification. Please check `LIMITATIONS.md` before proposing new features.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What concrete PR quality or test integrity issue does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the expected CLI behavior, configuration option, or AST rule.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Scope Alignment
+      options:
+        - label: This feature is fully deterministic (requires no LLM API calls or external servers).
+          required: true
+        - label: I have checked existing issues and `LIMITATIONS.md` to avoid duplicates.
+          required: true
