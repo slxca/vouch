@@ -1,0 +1,34 @@
+name: vouch
+description: Deterministic PR quality gate for TypeScript/JavaScript and Python. Uploads findings as SARIF.
+author: vouch
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version: 22
+
+    - name: Build vouch
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npm ci
+        npm run build
+
+    # The checkout must be deep enough to contain the base ref (fetch-depth: 0).
+    - name: Run vouch check
+      shell: bash
+      env:
+        BASE_REF: ${{ github.base_ref }}
+        VOUCH_BIN: ${{ github.action_path }}/dist/cli/index.js
+      run: node "$VOUCH_BIN" check --base "origin/$BASE_REF" --sarif vouch.sarif
+
+    # Requires `security-events: write` on the calling job.
+    - name: Upload SARIF
+      if: ${{ !cancelled() && hashFiles('vouch.sarif') != '' }}
+      uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
+      with:
+        sarif_file: vouch.sarif
+        category: vouch
