@@ -62,6 +62,18 @@ export const MUTANT_OPERATORS = [
 /** A mutation operator. */
 export type MutantOperator = (typeof MUTANT_OPERATORS)[number];
 
+/** How vouch treats a changed file: test or production code per language, or skipped. */
+export const FILE_CLASSES = [
+  "ts-test",
+  "ts-prod",
+  "py-test",
+  "py-prod",
+  "ignored",
+] as const;
+
+/** The classification of a changed file. */
+export type FileClass = (typeof FILE_CLASSES)[number];
+
 /** An inclusive range of 1-based line numbers. */
 export interface LineRange {
   readonly start: number;
