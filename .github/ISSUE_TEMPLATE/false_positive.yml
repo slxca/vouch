@@ -1,0 +1,55 @@
+name: Rule False Positive
+description: Report an incorrect warning or blocked PR on valid test code (VCH001–VCH006).
+title: "[False Positive]: "
+labels: ["false-positive", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when `vouch` flags valid tests (`VCH001`–`VCH005`) or generates an unkillable equivalent mutant (`VCH006`).
+
+  - type: dropdown
+    id: rule_id
+    attributes:
+      label: Triggered Rule ID
+      options:
+        - VCH001 (Test Tampering)
+        - VCH002 (Empty Catch / Except)
+        - VCH003 (Oracle-less Test)
+        - VCH004 (Tautological Test)
+        - VCH005 (Mock-Only Test)
+        - VCH006 (Survived Mutant)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Target Language
+      options:
+        - TypeScript / JavaScript
+        - Python
+    validations:
+      required: true
+
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal Code Snippet (Base vs. Head)
+      description: Provide the smallest possible production and test snippet that reproduces the finding.
+      placeholder: |
+        // Base test:
+        ...
+
+        // Head test:
+        ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why should this not trigger?
+      description: Explain why the test or mutation case is valid in this context.
+    validations:
+      required: true
