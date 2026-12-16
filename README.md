@@ -101,7 +101,7 @@ jobs:
 
       - run: npm ci # install your project's dependencies so tests can run
 
-      - uses: slxca/vouch@v0.1.0
+      - uses: slxca/vouch@v0.1.1
         with:
           base-ref: origin/${{ github.base_ref }}
 ```
